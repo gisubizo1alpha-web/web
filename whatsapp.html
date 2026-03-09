@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WhatsApp Clone</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<style>
+    body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #ece5dd;
+}
+.container {
+    display: flex;
+    height: 100vh;
+}
+.sidebar {
+    width: 300px;
+    background: #075e54;
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+}
+.sidebar header {
+    padding: 20px;
+    background: #128c7e;
+    font-size: 1.2em;
+}
+.contacts {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    flex: 1;
+    overflow-y: auto;
+}
+.contact {
+    padding: 15px 20px;
+    cursor: pointer;
+    border-bottom: 1px solid #0a5c4a;
+}
+.contact.active {
+    background: #25d366;
+    color: #075e54;
+}
+.chat {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    background: #fff;
+}
+.chat-header {
+    padding: 20px;
+    background: #075e54;
+    color: #fff;
+}
+.messages {
+    flex: 1;
+    padding: 20px;
+    overflow-y: auto;
+    background: #ece5dd;
+}
+.message {
+    margin-bottom: 15px;
+    padding: 10px 15px;
+    border-radius: 8px;
+    max-width: 60%;
+}
+.message.sent {
+    background: #dcf8c6;
+    align-self: flex-end;
+}
+.message.received {
+    background: #fff;
+    align-self: flex-start;
+}
+.chat-footer {
+    display: flex;
+    padding: 15px;
+    background: #f0f0f0;
+}
+#message-input {
+    flex: 1;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 20px;
+    outline: none;
+}
+#send-btn {
+    margin-left: 10px;
+    padding: 10px 20px;
+    background: #25d366;
+    border: none;
+    border-radius: 20px;
+    color: #fff;
+    font-weight: bold;
+    cursor: pointer;
+}
+#send-btn:hover {
+    background: #128c7e;
+}
+</style>
+<body>
+    <div class="container">
+        <aside class="sidebar">
+            <header>
+                <h2>Chats</h2>
+            </header>
+            <ul class="contacts">
+                <li class="contact active">Alice</li>
+                <li class="contact">Bob</li>
+                <li class="contact">Charlie</li>
+            </ul>
+        </aside>
+        <main class="chat">
+            <header class="chat-header">
+                <h2 id="chat-title">Alice</h2>
+            </header>
+            <div class="messages" id="messages">
+                <!-- Messages will appear here -->
+            </div>
+            <footer class="chat-footer">
+                <input type="text" id="message-input" placeholder="Type a message...">
+                <button id="send-btn">Send</button>
+            </footer>
+        </main>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
